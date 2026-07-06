@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#eee;
+            font-family:Arial;
+        }
+
+        .box{
+            width:350px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px #aaa;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .signup{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        a{
+            color:#007bff;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="box">
+
+    <h2>Login</h2>
+
+
+    <% if(message){ %>
+
+        <p style="color:red;text-align:center;">
+            <%= message %>
+        </p>
+
+    <% } %>
+
+
+    <form action="/api/login" method="POST">
+
+
+        <input 
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            required
+        >
+
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+        <button type="submit">
+            Login
+        </button>
+
+
+    </form>
+
+
+    <div class="signup">
+
+        Don't have an account?
+
+        <a href="/api/signup">
+            Signup
+        </a>
+
+    </div>
+
+
+</div>
+
+
+</body>
+</html>
